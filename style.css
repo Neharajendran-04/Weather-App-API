@@ -502,6 +502,7 @@ footer span {
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
+
 .atmosphere-panel::before {
   content: "";
   position: absolute;
@@ -554,7 +555,7 @@ footer span {
   color: white;
   font-size: clamp(28px, 3vw, 40px);
   font-weight: 300;
-  text-align: left;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 

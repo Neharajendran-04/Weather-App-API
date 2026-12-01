@@ -221,7 +221,7 @@ async function fetchApi(city = "kakkanad") {
     document.getElementById("windgust").textContent =
       windgust != null
         ? `${(windgust * 3.6).toFixed(1)} km/h`
-        : "--";
+        : " - ";
 
 
     document.getElementById("sunrise-time").textContent = sunriseTime;
