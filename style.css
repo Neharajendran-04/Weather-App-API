@@ -717,3 +717,12 @@ footer {
   }
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    min-width: 0;
+  }
+}
