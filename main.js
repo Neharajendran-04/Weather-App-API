@@ -47,10 +47,16 @@ function updateSunPosition(sunrise, sunset, now) {
 
 const weatherBackgrounds = {
   Clear: "clear-sky",
+  "clear sky": "clear-sky",
+
   "few clouds": "few-clouds-sky",
   "scattered clouds": "few-clouds-sky",
+
   "broken clouds": "broken-clouds-sky",
+  "overcast clouds": "cloudy-sky",
+
   Clouds: "cloudy-sky",
+
   Rain: "rainy-sky",
   Drizzle: "rainy-sky",
   Thunderstorm: "stormy-sky",
@@ -115,7 +121,7 @@ async function fetchApi(city = "kakkanad") {
       showSearchStatus("City not found. Please try another city.", true);
       return;
     }
-    
+
     const weatherData = await response.json()
     console.log(weatherData);
 
@@ -164,8 +170,8 @@ async function fetchApi(city = "kakkanad") {
     const minutes = Math.floor((dayLength % 3600) / 60);
     updateSunPosition(sunrise, sunset, weatherData.dt);
 
-    const rainfall = weatherData.rain?.["1h"] ?? 0;
-    const windgust = weatherData.wind.gust ?? 0;
+    const rainfall = weatherData.rain?.["1h"];
+    const windgust = weatherData.wind.gust;
 
     document.getElementById("city-name").textContent =
       `${weathername}, ${weatherData.sys.country}`;
@@ -206,12 +212,16 @@ async function fetchApi(city = "kakkanad") {
           cloudcover >= 30 ? "Partly cloudy" :
             cloudcover >= 1 ? "Mostly clear" : "Clear skies";
 
+
+
     document.getElementById("rainfall").textContent =
-      `${rainfall} mm`;
+      rainfall != null ? `${rainfall} mm` : "N/A";
+
 
     document.getElementById("windgust").textContent =
-      `${(windgust * 3.6).toFixed(1)} km/h`;
-
+      windgust != null
+        ? `${(windgust * 3.6).toFixed(1)} km/h`
+        : "N/A";
 
 
     document.getElementById("sunrise-time").textContent = sunriseTime;
@@ -245,9 +255,6 @@ searchForm.addEventListener("submit", (e) => {
     showSearchStatus("Please enter a city name.", true);
     return;
   }
-
-  if (city) {
     fetchApi(city);
-  }
 });
 
