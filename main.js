@@ -215,13 +215,13 @@ async function fetchApi(city = "kakkanad") {
 
 
     document.getElementById("rainfall").textContent =
-      rainfall != null ? `${rainfall} mm` : "N/A";
+      rainfall != null ? `${rainfall} mm` : "0 mm";
 
 
     document.getElementById("windgust").textContent =
       windgust != null
         ? `${(windgust * 3.6).toFixed(1)} km/h`
-        : "N/A";
+        : "--";
 
 
     document.getElementById("sunrise-time").textContent = sunriseTime;
